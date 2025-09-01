@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html ng-app="counterApp">
+<head>
+  <meta charset="UTF-8" />
+  <title>AngularJS Counter App</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #222;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      transition: color 0.3s ease;
+    }
+
+    /* Animated color change */
+    .animated {
+      animation: colorPulse 0.5s ease forwards;
+    }
+
+    @keyframes colorPulse {
+      0%   { color: #eee; transform: scale(1); }
+      50%  { color: #4caf50; transform: scale(1.2); }
+      100% { color: #eee; transform: scale(1); }
+    }
+
+    button {
+      background-color: #4caf50;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 15px 30px;
+      margin: 0 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(76, 175, 80, 0.4);
+      transition: background-color 0.3s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    button:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 5px rgba(76, 175, 80, 0.6);
+    }
+  </style>
+</head>
+<body ng-controller="CounterController">
+
+  <h1 ng-class="{'animated': animate}">BEAST: {{ counter }}</h1>
+
+  <button ng-click="decrement()">-</button>
+  <button ng-click="increment()">+</button>
+
+  <script>
+    angular.module('counterApp', [])
+      .controller('CounterController', ['$scope', '$timeout', function($scope, $timeout) {
+        $scope.counter = 0;
+        $scope.animate = false;
+
+        // Function to trigger animation class
+        function triggerAnimation() {
+          $scope.animate = true;
+          $timeout(function() {
+            $scope.animate = false;
+          }, 500); // duration matches CSS animation time
+        }
+
+        $scope.increment = function() {
+          $scope.counter++;
+          triggerAnimation();
+        };
+
+        $scope.decrement = function() {
+          $scope.counter--;
+          triggerAnimation();
+        };
+      }]);
+  </script>
+
+</body>
+</html>
